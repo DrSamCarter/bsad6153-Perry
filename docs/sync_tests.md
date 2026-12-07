@@ -50,7 +50,38 @@ would. Result (run 44): fetched 65, inserted 0, updated 0, success. The sync's l
 
 When a new student is already listed in the table, it is ignored. It doesn't actually create any kind of sync issue so it's almost a built-in failsafe into the programming. I would contend that running a sync twice is probably a risk not worth taking in real life, I would be concerned about new data being replaced with older data. I do agree that for a class exercise it is fine to do. The same is true for the changes themselves. When it was brought in and identified as the same as the previous changes, it was not updated.
 
-## 4. Golden questions before and after new syncs
+## 4. Source change: a change at the source flows into the table
+
+Mockaroo's change feed is my "source change." In run 43 (manual, 2026-12-07 17:35 UTC) the feed
+sent this record for student 1298 (from `data/raw/sync/run_0043.json`):
+
+```
+{"student_id": 1298, "mentoring_need": "Career Preparation"}     no mentor_faculty_id = mentor removed
+```
+
+| | mentoring_need | mentor | students.last_updated_at |
+|---|---|---|---|
+| When first inserted (from `students.raw`) | Life Skills | faculty 22 | |
+| Run 43's log line | | "student 1298: mentor 22 removed, back to waiting" | |
+| In the database after run 43 | Career Preparation | none (waiting) | 2026-12-07 17:35 UTC |
+
+The new need is in the `mentoring_need` column, the mentor assignment row is gone, and
+`last_updated_at` moved to the time of run 43. Run 43's `sync_runs` row: success, fetched 65,
+inserted 25, updated 40. Student 1298 is one of those 40. Run 44 (the replay in section 3)
+re-sent the same record and changed nothing.
+
+Checked as app_reader with:
+
+```sql
+select s.student_id, s.mentoring_need, s.raw->>'mentoring_need' as first_need,
+       s.raw->>'mentor_faculty_id' as first_mentor, s.last_updated_at, ma.faculty_pk
+from students s left join mentor_assignments ma using (student_pk)
+where s.student_id = 1298;
+```
+
+This shows that a student updated their requested need for mentoring from life skills to career preparation, and the mentor that had been assigned to them was dropped. Now they're on a waiting list for mentors who have career preparation as a specialization. 
+
+## 5. Golden questions before and after new syncs
 
 `python evals/check_reference.py --compare`, with the baseline taken 2026-12-04 23:12 and the
 re-run on 2026-12-07 17:17, after 5 more scheduled syncs (runs 38&ndash;42):
