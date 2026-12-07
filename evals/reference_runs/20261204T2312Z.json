@@ -1,0 +1,3750 @@
+{
+ "checked_at": "2026-12-04T23:12:07.219235+00:00",
+ "user": "app_reader",
+ "results": {
+  "Q01": {
+   "ok": true,
+   "row_count": 60,
+   "columns": [
+    "faculty_id",
+    "faculty_name",
+    "willing_to_mentor",
+    "max_mentees",
+    "current_mentees",
+    "over_by"
+   ],
+   "rows": [
+    [
+     27,
+     "Micheal Croker",
+     false,
+     1,
+     23,
+     22
+    ],
+    [
+     37,
+     "Jakie Linner",
+     true,
+     3,
+     25,
+     22
+    ],
+    [
+     41,
+     "Reiko Troni",
+     true,
+     3,
+     25,
+     22
+    ],
+    [
+     31,
+     "Hortense Rennolds",
+     false,
+     3,
+     23,
+     20
+    ],
+    [
+     43,
+     "Dorree Sloley",
+     true,
+     3,
+     23,
+     20
+    ],
+    [
+     58,
+     "Gilli Gresswell",
+     true,
+     3,
+     23,
+     20
+    ],
+    [
+     13,
+     "Taite Kelsow",
+     true,
+     1,
+     19,
+     18
+    ],
+    [
+     1,
+     "Syman Allatt",
+     false,
+     1,
+     18,
+     17
+    ],
+    [
+     6,
+     "Glennis Diamant",
+     false,
+     5,
+     22,
+     17
+    ],
+    [
+     18,
+     "Leena Sculley",
+     true,
+     3,
+     20,
+     17
+    ],
+    [
+     40,
+     "Tedie Ruf",
+     true,
+     6,
+     23,
+     17
+    ],
+    [
+     50,
+     "Frannie Haire",
+     false,
+     5,
+     22,
+     17
+    ],
+    [
+     54,
+     "Hayyim Coleborn",
+     true,
+     3,
+     20,
+     17
+    ],
+    [
+     3,
+     "Rochella Dicte",
+     true,
+     3,
+     19,
+     16
+    ],
+    [
+     12,
+     "Erek Camacke",
+     false,
+     1,
+     17,
+     16
+    ],
+    [
+     14,
+     "Dulce Dinan",
+     true,
+     4,
+     20,
+     16
+    ],
+    [
+     20,
+     "Nikos Lindup",
+     true,
+     5,
+     21,
+     16
+    ],
+    [
+     34,
+     "Earvin Baskwell",
+     false,
+     5,
+     21,
+     16
+    ],
+    [
+     7,
+     "Wandie Poinsett",
+     true,
+     2,
+     17,
+     15
+    ],
+    [
+     17,
+     "Marchelle Coale",
+     false,
+     1,
+     16,
+     15
+    ],
+    [
+     23,
+     "Dalt Hellikes",
+     false,
+     6,
+     21,
+     15
+    ],
+    [
+     33,
+     "Barbara-anne Chapiro",
+     false,
+     4,
+     19,
+     15
+    ],
+    [
+     47,
+     "Reider Roch",
+     false,
+     6,
+     21,
+     15
+    ],
+    [
+     9,
+     "Cello Robbeke",
+     false,
+     3,
+     17,
+     14
+    ],
+    [
+     10,
+     "Claudina Simson",
+     false,
+     2,
+     16,
+     14
+    ],
+    [
+     21,
+     "Winny Fawcitt",
+     false,
+     1,
+     15,
+     14
+    ],
+    [
+     28,
+     "Greer Ofener",
+     false,
+     2,
+     16,
+     14
+    ],
+    [
+     49,
+     "Val Lethabridge",
+     false,
+     5,
+     19,
+     14
+    ],
+    [
+     16,
+     "Jed Wyld",
+     false,
+     5,
+     18,
+     13
+    ],
+    [
+     24,
+     "Darby Pick",
+     false,
+     6,
+     19,
+     13
+    ],
+    [
+     25,
+     "Eamon Mowatt",
+     false,
+     3,
+     16,
+     13
+    ],
+    [
+     32,
+     "Honey Spurrier",
+     false,
+     2,
+     15,
+     13
+    ],
+    [
+     38,
+     "Leelah Snookes",
+     false,
+     5,
+     18,
+     13
+    ],
+    [
+     42,
+     "Lawton Canby",
+     true,
+     6,
+     19,
+     13
+    ],
+    [
+     48,
+     "Seward Teresi",
+     true,
+     3,
+     16,
+     13
+    ],
+    [
+     52,
+     "Dawn Comino",
+     true,
+     1,
+     14,
+     13
+    ],
+    [
+     57,
+     "Demetris Bedwell",
+     false,
+     3,
+     16,
+     13
+    ],
+    [
+     60,
+     "Sloan Goodale",
+     true,
+     6,
+     19,
+     13
+    ],
+    [
+     2,
+     "Nadya Alforde",
+     true,
+     5,
+     17,
+     12
+    ],
+    [
+     11,
+     "Suzi McCarlich",
+     false,
+     2,
+     14,
+     12
+    ],
+    [
+     35,
+     "Francyne Jerams",
+     false,
+     6,
+     18,
+     12
+    ],
+    [
+     45,
+     "Cassey Bance",
+     true,
+     2,
+     14,
+     12
+    ],
+    [
+     51,
+     "Isidor Radeliffe",
+     false,
+     6,
+     18,
+     12
+    ],
+    [
+     56,
+     "Marty Morter",
+     true,
+     6,
+     18,
+     12
+    ],
+    [
+     4,
+     "Thorndike Paylie",
+     false,
+     4,
+     15,
+     11
+    ],
+    [
+     26,
+     "Tina Leates",
+     true,
+     5,
+     16,
+     11
+    ],
+    [
+     30,
+     "Winona Wiffill",
+     false,
+     5,
+     16,
+     11
+    ],
+    [
+     44,
+     "Pattin Gillions",
+     true,
+     4,
+     15,
+     11
+    ],
+    [
+     5,
+     "Wood Fendley",
+     true,
+     6,
+     16,
+     10
+    ],
+    [
+     15,
+     "Meghann Seeley",
+     false,
+     6,
+     16,
+     10
+    ],
+    [
+     22,
+     "Casie Ranklin",
+     false,
+     4,
+     14,
+     10
+    ],
+    [
+     39,
+     "Gisela Cartmael",
+     true,
+     1,
+     11,
+     10
+    ],
+    [
+     59,
+     "Sadella Pordal",
+     true,
+     5,
+     15,
+     10
+    ],
+    [
+     19,
+     "Catherina Grout",
+     false,
+     3,
+     12,
+     9
+    ],
+    [
+     29,
+     "Philip Sunock",
+     false,
+     4,
+     13,
+     9
+    ],
+    [
+     8,
+     "Stanleigh Fetherstonhaugh",
+     true,
+     2,
+     10,
+     8
+    ],
+    [
+     46,
+     "Em Glenny",
+     false,
+     2,
+     9,
+     7
+    ],
+    [
+     53,
+     "Pearle Bethune",
+     true,
+     6,
+     13,
+     7
+    ],
+    [
+     55,
+     "Booth Gors",
+     true,
+     4,
+     11,
+     7
+    ],
+    [
+     36,
+     "Ariel Barltrop",
+     true,
+     6,
+     11,
+     5
+    ]
+   ]
+  },
+  "Q02": {
+   "ok": true,
+   "row_count": 2,
+   "columns": [
+    "willing_to_mentor",
+    "faculty_with_mentees",
+    "students_assigned"
+   ],
+   "rows": [
+    [
+     false,
+     32,
+     553
+    ],
+    [
+     true,
+     28,
+     490
+    ]
+   ]
+  },
+  "Q03": {
+   "ok": true,
+   "row_count": 9,
+   "columns": [
+    "department_code",
+    "department_name",
+    "recent_students",
+    "waiting_for_mentor",
+    "pct_waiting"
+   ],
+   "rows": [
+    [
+     "SS",
+     "Social Sciences",
+     114,
+     30,
+     26.3
+    ],
+    [
+     "HUM",
+     "Humanities",
+     130,
+     33,
+     25.4
+    ],
+    [
+     "COS",
+     "Cosmetology",
+     151,
+     33,
+     21.9
+    ],
+    [
+     "TV",
+     "Technical & Vocational",
+     148,
+     32,
+     21.6
+    ],
+    [
+     "AH",
+     "Allied Health",
+     125,
+     27,
+     21.6
+    ],
+    [
+     "MS",
+     "Math & Sciences",
+     125,
+     26,
+     20.8
+    ],
+    [
+     "HPER",
+     "Health, Physical Education, Recreation",
+     119,
+     21,
+     17.6
+    ],
+    [
+     "FAPA",
+     "Fine Arts & Performing Arts",
+     128,
+     22,
+     17.2
+    ],
+    [
+     "UND",
+     "Undeclared",
+     105,
+     16,
+     15.2
+    ]
+   ]
+  },
+  "Q04": {
+   "ok": true,
+   "row_count": 2,
+   "columns": [
+    "student_group",
+    "students",
+    "pct_with_mentor",
+    "pct_of_mentored_in_own_department"
+   ],
+   "rows": [
+    [
+     "First-generation",
+     640,
+     80.9,
+     12.0
+    ],
+    [
+     "Not first-gen",
+     660,
+     79.5,
+     8.0
+    ]
+   ]
+  },
+  "Q05": {
+   "ok": true,
+   "row_count": 5,
+   "columns": [
+    "mentoring_need",
+    "mentored_students",
+    "need_matches_mentor_focus",
+    "pct_matched"
+   ],
+   "rows": [
+    [
+     "Academic Success",
+     216,
+     29,
+     13.4
+    ],
+    [
+     "Life Skills",
+     212,
+     38,
+     17.9
+    ],
+    [
+     "Career Preparation",
+     206,
+     41,
+     19.9
+    ],
+    [
+     "Transfer Planning",
+     220,
+     44,
+     20.0
+    ],
+    [
+     "First-Generation Support",
+     189,
+     41,
+     21.7
+    ]
+   ]
+  },
+  "Q06": {
+   "ok": true,
+   "row_count": 5,
+   "columns": [
+    "focus_area",
+    "students_needing",
+    "willing_faculty",
+    "willing_spots",
+    "shortfall"
+   ],
+   "rows": [
+    [
+     "Life Skills",
+     273,
+     5,
+     12,
+     261
+    ],
+    [
+     "Transfer Planning",
+     274,
+     7,
+     29,
+     245
+    ],
+    [
+     "Academic Success",
+     256,
+     4,
+     15,
+     241
+    ],
+    [
+     "Career Preparation",
+     261,
+     6,
+     26,
+     235
+    ],
+    [
+     "First-Generation Support",
+     236,
+     6,
+     25,
+     211
+    ]
+   ]
+  },
+  "Q07": {
+   "ok": true,
+   "row_count": 257,
+   "columns": [
+    "student_id",
+    "student_name",
+    "entry_term",
+    "department_code",
+    "mentoring_need",
+    "suggested_mentor_id",
+    "suggested_mentor",
+    "open_spots",
+    "reason"
+   ],
+   "rows": [
+    [
+     48,
+     "Olivia Cumberland",
+     "Fall 2025",
+     "COS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     92,
+     "Ward Wanstall",
+     "Fall 2025",
+     "SS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     96,
+     "Minor Tack",
+     "Fall 2025",
+     "TV",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     99,
+     "Annabella Fynn",
+     "Fall 2025",
+     "UND",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     113,
+     "Dorris Hiland",
+     "Fall 2025",
+     "HUM",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     163,
+     "Marta Bovaird",
+     "Fall 2025",
+     "FAPA",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     218,
+     "Nigel Cressey",
+     "Fall 2025",
+     "COS",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     279,
+     "Cristie Ciotto",
+     "Fall 2025",
+     "MS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     320,
+     "Kiel Cullity",
+     "Fall 2025",
+     "MS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     326,
+     "Jorgan Redley",
+     "Fall 2025",
+     "FAPA",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     367,
+     "Cherye Finn",
+     "Fall 2025",
+     "FAPA",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     403,
+     "Alexandrina Beert",
+     "Fall 2025",
+     "HPER",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     415,
+     "Pernell Down",
+     "Fall 2025",
+     "TV",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     418,
+     "Janaye Strelitzki",
+     "Fall 2025",
+     "FAPA",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     440,
+     "Ody Legh",
+     "Fall 2025",
+     "COS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     444,
+     "Ange Frame",
+     "Fall 2025",
+     "HPER",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     475,
+     "Elyssa Blaycock",
+     "Fall 2025",
+     "HPER",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     98,
+     "Port Ivimy",
+     "Spring 2026",
+     "SS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     103,
+     "Dulcine Kearton",
+     "Spring 2026",
+     "TV",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     119,
+     "Addi MacLice",
+     "Spring 2026",
+     "HUM",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     131,
+     "Rusty Allitt",
+     "Spring 2026",
+     "HUM",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     139,
+     "Tadeo Helstrip",
+     "Spring 2026",
+     "SS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     141,
+     "Wilhelmine Beebee",
+     "Spring 2026",
+     "SS",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     149,
+     "Verina Lewcock",
+     "Spring 2026",
+     "TV",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     157,
+     "Roldan Earengey",
+     "Spring 2026",
+     "AH",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     160,
+     "Cory Snalom",
+     "Spring 2026",
+     "COS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     162,
+     "Michal Biss",
+     "Spring 2026",
+     "MS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     208,
+     "Robinet Osanne",
+     "Spring 2026",
+     "COS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     271,
+     "Gabbey Gorstidge",
+     "Spring 2026",
+     "HPER",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     311,
+     "Britt Bente",
+     "Spring 2026",
+     "FAPA",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     327,
+     "Aurlie MacKegg",
+     "Spring 2026",
+     "HUM",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     328,
+     "Sarajane Crich",
+     "Spring 2026",
+     "COS",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     345,
+     "Mara Airdrie",
+     "Spring 2026",
+     "AH",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     358,
+     "Galen Ranner",
+     "Spring 2026",
+     "COS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     381,
+     "Alvie Ruffler",
+     "Spring 2026",
+     "SS",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     411,
+     "Berkley Oldknow",
+     "Spring 2026",
+     "TV",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     419,
+     "Ardene Domino",
+     "Spring 2026",
+     "SS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     423,
+     "Elspeth Bengtsen",
+     "Spring 2026",
+     "FAPA",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     477,
+     "Itch MacGibbon",
+     "Spring 2026",
+     "SS",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     489,
+     "Kermit Learman",
+     "Spring 2026",
+     "HUM",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     499,
+     "Robinia Aspenlon",
+     "Spring 2026",
+     "COS",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     7,
+     "Regen Derrett",
+     "Fall 2026",
+     "SS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     42,
+     "Lonee Piccard",
+     "Fall 2026",
+     "COS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     72,
+     "Marnia Wreiford",
+     "Fall 2026",
+     "AH",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     79,
+     "Ash Hanrahan",
+     "Fall 2026",
+     "FAPA",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     91,
+     "Vinita Rumford",
+     "Fall 2026",
+     "MS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     118,
+     "Rubie Hallwood",
+     "Fall 2026",
+     "TV",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     124,
+     "Max Kershow",
+     "Fall 2026",
+     "TV",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     125,
+     "Dewitt Caplen",
+     "Fall 2026",
+     "HUM",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     148,
+     "Nolly Ketley",
+     "Fall 2026",
+     "TV",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     150,
+     "Vasili MacAllaster",
+     "Fall 2026",
+     "FAPA",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     159,
+     "Genny Illidge",
+     "Fall 2026",
+     "HPER",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     189,
+     "Alvan Drinkhall",
+     "Fall 2026",
+     "TV",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     223,
+     "Jacquenetta Kerman",
+     "Fall 2026",
+     "HUM",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     229,
+     "Titos Gentile",
+     "Fall 2026",
+     "UND",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     249,
+     "Waly Orneblow",
+     "Fall 2026",
+     "SS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     273,
+     "Woody Thackston",
+     "Fall 2026",
+     "UND",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     281,
+     "Kalli Muge",
+     "Fall 2026",
+     "TV",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     283,
+     "Rand Gwyllt",
+     "Fall 2026",
+     "HUM",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     293,
+     "Duke Marczyk",
+     "Fall 2026",
+     "TV",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     297,
+     "Claus Battisson",
+     "Fall 2026",
+     "SS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     330,
+     "Rip Shawdforth",
+     "Fall 2026",
+     "SS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     346,
+     "Emyle Aldcorn",
+     "Fall 2026",
+     "COS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     372,
+     "Jasun Gallally",
+     "Fall 2026",
+     "UND",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     378,
+     "Gaelan Bosward",
+     "Fall 2026",
+     "TV",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     396,
+     "Chaunce Troillet",
+     "Fall 2026",
+     "FAPA",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     424,
+     "Lynn de Lloyd",
+     "Fall 2026",
+     "FAPA",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     501,
+     "Stevy Derby",
+     "Winter 2026",
+     "HPER",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     503,
+     "Michell Dalgetty",
+     "Winter 2026",
+     "HUM",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     505,
+     "Kathlin Weepers",
+     "Winter 2026",
+     "AH",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     507,
+     "Jemima Burgane",
+     "Winter 2026",
+     "UND",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     509,
+     "Cort Sola",
+     "Winter 2026",
+     "HUM",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     525,
+     "Fanya Arnaudot",
+     "Winter 2026",
+     "AH",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     541,
+     "Marketa D'Alesco",
+     "Winter 2026",
+     "FAPA",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     546,
+     "Rudy Guillain",
+     "Winter 2026",
+     "HUM",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     560,
+     "Ted Ferron",
+     "Winter 2026",
+     "FAPA",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     562,
+     "Renelle Kliemke",
+     "Winter 2026",
+     "MS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     580,
+     "Ronny Inglish",
+     "Winter 2026",
+     "FAPA",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     582,
+     "Sibella McConway",
+     "Winter 2026",
+     "TV",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     589,
+     "Willem Domenico",
+     "Winter 2026",
+     "HPER",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     590,
+     "Caldwell Kunkel",
+     "Winter 2026",
+     "AH",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     603,
+     "Georgiana Jessen",
+     "Winter 2026",
+     "AH",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     617,
+     "Kyle Heindrich",
+     "Winter 2026",
+     "TV",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     620,
+     "Gaby Birwhistle",
+     "Winter 2026",
+     "HUM",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     623,
+     "Paco Digges",
+     "Winter 2026",
+     "AH",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     626,
+     "Anne-marie Anderbrugge",
+     "Winter 2026",
+     "HUM",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     637,
+     "Dee Bonhan",
+     "Winter 2026",
+     "HUM",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     643,
+     "Xylia Terrington",
+     "Winter 2026",
+     "FAPA",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     656,
+     "Anallise Bulloch",
+     "Winter 2026",
+     "AH",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     657,
+     "Colet Recher",
+     "Winter 2026",
+     "MS",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     659,
+     "Anstice Hendren",
+     "Winter 2026",
+     "AH",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     660,
+     "Hilary Faulds",
+     "Winter 2026",
+     "AH",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     662,
+     "Nikki Dalyell",
+     "Winter 2026",
+     "HPER",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     664,
+     "Tucker Howel",
+     "Winter 2026",
+     "SS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     685,
+     "Andreas Bail",
+     "Winter 2026",
+     "TV",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     687,
+     "Ashlin Dowsett",
+     "Winter 2026",
+     "SS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     689,
+     "Sarine Firebrace",
+     "Winter 2026",
+     "AH",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     695,
+     "Pattin Penke",
+     "Winter 2026",
+     "HPER",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     699,
+     "Nanete Easby",
+     "Winter 2026",
+     "AH",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     704,
+     "Putnem Bagge",
+     "Winter 2026",
+     "FAPA",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     706,
+     "Elga Wraxall",
+     "Winter 2026",
+     "HUM",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     707,
+     "Shaine Elion",
+     "Winter 2026",
+     "COS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     710,
+     "Nani Wigzell",
+     "Winter 2026",
+     "MS",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     715,
+     "Jany Dunrige",
+     "Winter 2026",
+     "SS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     726,
+     "Galvan Boylin",
+     "Winter 2026",
+     "SS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     733,
+     "Kleon Dussy",
+     "Winter 2026",
+     "COS",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     756,
+     "Merrick Schall",
+     "Winter 2026",
+     "HPER",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     764,
+     "Heather Iglesiaz",
+     "Winter 2026",
+     "MS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     767,
+     "Samara Kuhnel",
+     "Winter 2026",
+     "COS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     773,
+     "Conway Chevalier",
+     "Winter 2026",
+     "TV",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     776,
+     "Tan Le Conte",
+     "Winter 2026",
+     "UND",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     777,
+     "Putnam Eisikovitsh",
+     "Winter 2026",
+     "FAPA",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     780,
+     "Devonne Messer",
+     "Winter 2026",
+     "MS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     796,
+     "Mariann Chamberlen",
+     "Winter 2026",
+     "AH",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     799,
+     "Maxie Lamberti",
+     "Winter 2026",
+     "SS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     800,
+     "Bert Sydall",
+     "Winter 2026",
+     "HUM",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     806,
+     "Nancee Scade",
+     "Winter 2026",
+     "FAPA",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     809,
+     "Chantal Tucknott",
+     "Winter 2026",
+     "MS",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     814,
+     "Maiga Allan",
+     "Winter 2026",
+     "MS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     816,
+     "Madelaine Poland",
+     "Winter 2026",
+     "TV",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     820,
+     "Rhiamon Buttle",
+     "Winter 2026",
+     "MS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     827,
+     "Amity Aldridge",
+     "Winter 2026",
+     "SS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     832,
+     "Harmonie Cohen",
+     "Winter 2026",
+     "COS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     833,
+     "Philipa Plenty",
+     "Winter 2026",
+     "SS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     835,
+     "Kinna Tytcomb",
+     "Winter 2026",
+     "MS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     849,
+     "Allyce De Maine",
+     "Winter 2026",
+     "SS",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     850,
+     "Aube Falkner",
+     "Winter 2026",
+     "TV",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     855,
+     "Gabie Nisard",
+     "Winter 2026",
+     "MS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     857,
+     "Tristan Gilliver",
+     "Winter 2026",
+     "SS",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     860,
+     "Nertie Aronovitz",
+     "Winter 2026",
+     "TV",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     863,
+     "Berta Brummell",
+     "Winter 2026",
+     "HPER",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     868,
+     "Paddy Wint",
+     "Winter 2026",
+     "HPER",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     872,
+     "Bess Tennet",
+     "Winter 2026",
+     "TV",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     874,
+     "Philbert Gerraty",
+     "Winter 2026",
+     "HUM",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     875,
+     "Dulce Victoria",
+     "Winter 2026",
+     "MS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     880,
+     "Conway Grayley",
+     "Winter 2026",
+     "COS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     886,
+     "Freddie Provost",
+     "Winter 2026",
+     "HPER",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     889,
+     "Terri Exell",
+     "Winter 2026",
+     "HUM",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     893,
+     "Redford Aird",
+     "Winter 2026",
+     "AH",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     896,
+     "Karlis Bunning",
+     "Winter 2026",
+     "AH",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     900,
+     "Johna Wheelan",
+     "Winter 2026",
+     "SS",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     901,
+     "Bertha Dresche",
+     "Winter 2026",
+     "SS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     903,
+     "Elsey D'eath",
+     "Winter 2026",
+     "AH",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     906,
+     "Rhianon Brettoner",
+     "Winter 2026",
+     "FAPA",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     907,
+     "Seth Cabral",
+     "Winter 2026",
+     "MS",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     928,
+     "Micaela Hefford",
+     "Winter 2026",
+     "MS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     932,
+     "Averill D'Adda",
+     "Winter 2026",
+     "MS",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     936,
+     "Delora McFfaden",
+     "Winter 2026",
+     "UND",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     937,
+     "Mame Cerith",
+     "Winter 2026",
+     "TV",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     938,
+     "Borg Tooher",
+     "Winter 2026",
+     "HUM",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     940,
+     "Alfy Sambeck",
+     "Winter 2026",
+     "HUM",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     943,
+     "Katalin Greaves",
+     "Winter 2026",
+     "HUM",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     944,
+     "Winn Jorn",
+     "Winter 2026",
+     "FAPA",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     948,
+     "Bree Creamer",
+     "Winter 2026",
+     "TV",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     950,
+     "Cliff Dankersley",
+     "Winter 2026",
+     "TV",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     953,
+     "Gray Hadden",
+     "Winter 2026",
+     "COS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     957,
+     "Sherwynd Caswill",
+     "Winter 2026",
+     "HPER",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     966,
+     "Saba Edgerley",
+     "Winter 2026",
+     "COS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     967,
+     "Lisbeth Tiley",
+     "Winter 2026",
+     "TV",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     975,
+     "Arline Dougharty",
+     "Winter 2026",
+     "UND",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     976,
+     "Sandy Ledward",
+     "Winter 2026",
+     "HUM",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     979,
+     "Amie Beevens",
+     "Winter 2026",
+     "COS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     983,
+     "Westleigh Tomek",
+     "Winter 2026",
+     "MS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     984,
+     "Sarette Davidman",
+     "Winter 2026",
+     "COS",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     985,
+     "Fancie Hanford",
+     "Winter 2026",
+     "COS",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     987,
+     "Mile Spindler",
+     "Winter 2026",
+     "TV",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     988,
+     "Demetris Quigley",
+     "Winter 2026",
+     "HUM",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     991,
+     "Phillie Richardon",
+     "Winter 2026",
+     "COS",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     993,
+     "Gustaf Heeps",
+     "Winter 2026",
+     "TV",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     998,
+     "Clair McFetrich",
+     "Winter 2026",
+     "AH",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     999,
+     "Stearn Laba",
+     "Winter 2026",
+     "AH",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1000,
+     "Lemar Petican",
+     "Winter 2026",
+     "UND",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1008,
+     "Marcile Burkwood",
+     "Winter 2026",
+     "FAPA",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1012,
+     "Emilie Vanstone",
+     "Winter 2026",
+     "MS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1014,
+     "Win Shepeard",
+     "Winter 2026",
+     "SS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1018,
+     "Eal Adshed",
+     "Winter 2026",
+     "HPER",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1035,
+     "Thaddeus Maginot",
+     "Winter 2026",
+     "HUM",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1039,
+     "Werner Noddles",
+     "Winter 2026",
+     "SS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1042,
+     "Beckie Haug",
+     "Winter 2026",
+     "UND",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1045,
+     "Moira Qualtro",
+     "Winter 2026",
+     "SS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1048,
+     "Regen Silkston",
+     "Winter 2026",
+     "COS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1054,
+     "Minny Mycock",
+     "Winter 2026",
+     "TV",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1055,
+     "Elna Gouck",
+     "Winter 2026",
+     "FAPA",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1061,
+     "Cindie Willetts",
+     "Winter 2026",
+     "AH",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1062,
+     "Sherwynd Brougham",
+     "Winter 2026",
+     "COS",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1071,
+     "Alissa Corkell",
+     "Winter 2026",
+     "MS",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1075,
+     "Winna Reddell",
+     "Winter 2026",
+     "COS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1076,
+     "Charil Hymer",
+     "Winter 2026",
+     "AH",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1078,
+     "Myranda Heinke",
+     "Winter 2026",
+     "HUM",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1083,
+     "Morie Sidebotton",
+     "Winter 2026",
+     "UND",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1085,
+     "Lory Redmond",
+     "Winter 2026",
+     "COS",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1087,
+     "Sigmund Sallier",
+     "Winter 2026",
+     "AH",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1089,
+     "Zora Danis",
+     "Winter 2026",
+     "AH",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1090,
+     "Paige Kernaghan",
+     "Winter 2026",
+     "HPER",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1093,
+     "Minne Reinbech",
+     "Winter 2026",
+     "SS",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1098,
+     "Arlina Yankishin",
+     "Winter 2026",
+     "COS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1100,
+     "Magdalen Doumenc",
+     "Winter 2026",
+     "SS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1101,
+     "Zelig Mackett",
+     "Winter 2026",
+     "FAPA",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1103,
+     "Jennette Albin",
+     "Winter 2026",
+     "FAPA",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1111,
+     "Noel Kindread",
+     "Winter 2026",
+     "MS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1114,
+     "Falkner Chaize",
+     "Winter 2026",
+     "HPER",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1122,
+     "Veronica Gillicuddy",
+     "Winter 2026",
+     "HUM",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1131,
+     "Taylor Fludder",
+     "Winter 2026",
+     "COS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1140,
+     "Allen Grubey",
+     "Winter 2026",
+     "HPER",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1145,
+     "Erik Prater",
+     "Winter 2026",
+     "HPER",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1148,
+     "Zechariah Blaw",
+     "Winter 2026",
+     "HUM",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1149,
+     "Clemmie Mays",
+     "Winter 2026",
+     "COS",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1151,
+     "Avis Merriday",
+     "Winter 2026",
+     "AH",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1153,
+     "Ive Kupis",
+     "Winter 2026",
+     "HUM",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1155,
+     "Rowland Winear",
+     "Winter 2026",
+     "SS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1157,
+     "Ambrosius Drakers",
+     "Winter 2026",
+     "UND",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1161,
+     "Kele Blazejewski",
+     "Winter 2026",
+     "TV",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1163,
+     "Yuri Barnsley",
+     "Winter 2026",
+     "AH",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1168,
+     "Dollie Wenn",
+     "Winter 2026",
+     "TV",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1170,
+     "Kimberli Bremeyer",
+     "Winter 2026",
+     "MS",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1175,
+     "Marv Scud",
+     "Winter 2026",
+     "COS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1188,
+     "Morley Sallowaye",
+     "Winter 2026",
+     "MS",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1190,
+     "Raynard Ferminger",
+     "Winter 2026",
+     "TV",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1200,
+     "Ermentrude Studart",
+     "Winter 2026",
+     "SS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1201,
+     "Orelia Cotty",
+     "Winter 2026",
+     "UND",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1202,
+     "Jada Khosa",
+     "Winter 2026",
+     "TV",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1206,
+     "Ashlan Tregaskis",
+     "Winter 2026",
+     "SS",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1211,
+     "Cayla Mealham",
+     "Winter 2026",
+     "HUM",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1212,
+     "Anjanette Grosier",
+     "Winter 2026",
+     "UND",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1215,
+     "Waylen Thrustle",
+     "Winter 2026",
+     "COS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1216,
+     "Starla Levin",
+     "Winter 2026",
+     "UND",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1220,
+     "Berte Welbelove",
+     "Winter 2026",
+     "UND",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1223,
+     "Tremaine Rafe",
+     "Winter 2026",
+     "FAPA",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1227,
+     "Shurlock Chedzoy",
+     "Winter 2026",
+     "COS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1230,
+     "Krishna Augur",
+     "Winter 2026",
+     "HPER",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1231,
+     "Gherardo Dowdle",
+     "Winter 2026",
+     "MS",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1234,
+     "Jonah Andrez",
+     "Winter 2026",
+     "UND",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1235,
+     "Olenolin Raveau",
+     "Winter 2026",
+     "TV",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1236,
+     "Doug Vlahos",
+     "Winter 2026",
+     "HUM",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1237,
+     "Emelyne Doxsey",
+     "Winter 2026",
+     "FAPA",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1239,
+     "Keith Bull",
+     "Winter 2026",
+     "MS",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1240,
+     "Marnie Shillabeer",
+     "Winter 2026",
+     "HUM",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1243,
+     "Dulcia Nicolson",
+     "Winter 2026",
+     "COS",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1251,
+     "Cello Bodley",
+     "Winter 2026",
+     "SS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1253,
+     "Rem McGlashan",
+     "Winter 2026",
+     "COS",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1254,
+     "Berti Ceeley",
+     "Winter 2026",
+     "HUM",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1257,
+     "Lillian Menure",
+     "Winter 2026",
+     "MS",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1258,
+     "Miquela Grabiec",
+     "Winter 2026",
+     "HPER",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1259,
+     "Pooh Twigg",
+     "Winter 2026",
+     "HPER",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1260,
+     "Sherie Goodday",
+     "Winter 2026",
+     "AH",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1262,
+     "Elspeth McArthur",
+     "Winter 2026",
+     "HUM",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1269,
+     "Lurette Van Dalen",
+     "Winter 2026",
+     "COS",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1270,
+     "Christan Vidyapin",
+     "Winter 2026",
+     "AH",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1274,
+     "Ashlee Cawte",
+     "Winter 2026",
+     "TV",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1277,
+     "Maximilian MacCaughey",
+     "Winter 2026",
+     "HUM",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1278,
+     "Adler Bortoletti",
+     "Winter 2026",
+     "COS",
+     "Academic Success",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1281,
+     "Ranice Babar",
+     "Winter 2026",
+     "MS",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1282,
+     "Lindsy Petrasso",
+     "Winter 2026",
+     "COS",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1287,
+     "Caleb Winspear",
+     "Winter 2026",
+     "TV",
+     "Career Preparation",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1290,
+     "Jeanne Andrusov",
+     "Winter 2026",
+     "HPER",
+     "First-Generation Support",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1293,
+     "Katerine Barrick",
+     "Winter 2026",
+     "FAPA",
+     "Transfer Planning",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     1296,
+     "Garfield Ipsley",
+     "Winter 2026",
+     "HPER",
+     "Life Skills",
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  },
+  "Q08": {
+   "ok": true,
+   "row_count": 1,
+   "columns": [
+    "willing_faculty",
+    "all_faculty",
+    "willing_spots"
+   ],
+   "rows": [
+    [
+     28,
+     60,
+     107
+    ]
+   ]
+  },
+  "Q09": {
+   "ok": true,
+   "row_count": 1,
+   "columns": [
+    "run_id",
+    "finished_at",
+    "age",
+    "records_inserted",
+    "records_updated"
+   ],
+   "rows": [
+    [
+     37,
+     "2026-12-04T13:27:31.669632+00:00",
+     "9:44:37.327853",
+     25,
+     40
+    ]
+   ]
+  },
+  "Q10": {
+   "ok": true,
+   "row_count": 1,
+   "columns": [
+    "new_students",
+    "with_mentor"
+   ],
+   "rows": [
+    [
+     225,
+     155
+    ]
+   ]
+  },
+  "Q11": {
+   "ok": true,
+   "row_count": 9,
+   "columns": [
+    "department_code",
+    "students",
+    "waiting",
+    "pct_waiting"
+   ],
+   "rows": [
+    [
+     "SS",
+     128,
+     31,
+     24.2
+    ],
+    [
+     "HUM",
+     148,
+     34,
+     23.0
+    ],
+    [
+     "COS",
+     165,
+     36,
+     21.8
+    ],
+    [
+     "TV",
+     171,
+     34,
+     19.9
+    ],
+    [
+     "MS",
+     142,
+     28,
+     19.7
+    ],
+    [
+     "AH",
+     141,
+     27,
+     19.1
+    ],
+    [
+     "FAPA",
+     144,
+     26,
+     18.1
+    ],
+    [
+     "HPER",
+     140,
+     24,
+     17.1
+    ],
+    [
+     "UND",
+     121,
+     17,
+     14.0
+    ]
+   ]
+  },
+  "Q12": {
+   "ok": true,
+   "row_count": 1,
+   "columns": [
+    "student_id",
+    "department_code",
+    "mentoring_need",
+    "faculty_id",
+    "mentor_name",
+    "mentor_department"
+   ],
+   "rows": [
+    [
+     1,
+     "SS",
+     "Transfer Planning",
+     6,
+     "Glennis Diamant",
+     "MS"
+    ]
+   ]
+  },
+  "Q13": {
+   "ok": true,
+   "row_count": 2,
+   "columns": [
+    "athlete",
+    "students",
+    "pct_with_mentor"
+   ],
+   "rows": [
+    [
+     false,
+     643,
+     82.1
+    ],
+    [
+     true,
+     657,
+     78.4
+    ]
+   ]
+  },
+  "Q14": {
+   "ok": true,
+   "row_count": 4,
+   "columns": [
+    "entry_term",
+    "term_start",
+    "students",
+    "waiting"
+   ],
+   "rows": [
+    [
+     "Fall 2025",
+     "2025-08-20",
+     155,
+     17
+    ],
+    [
+     "Spring 2026",
+     "2026-01-15",
+     187,
+     24
+    ],
+    [
+     "Fall 2026",
+     "2026-08-20",
+     158,
+     26
+    ],
+    [
+     "Winter 2026",
+     "2026-12-15",
+     800,
+     190
+    ]
+   ]
+  }
+ }
+}

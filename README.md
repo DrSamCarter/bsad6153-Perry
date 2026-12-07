@@ -146,6 +146,60 @@ fake data must never be mistaken for real people; the website will say so.
    `data/sample/`. Field definitions are in `ingest/schemas.py`; field meanings are in
    `docs/data_dictionary.md`.
 
+4. Set up the database (Week 2). In `.env`, put the owner's Session pooler string as
+   `DATABASE_URL=...`, then create the tables and load the fetched data:
+
+   ```
+   python ingest/load.py --create-schema
+   ```
+
+   Running it again adds nothing (every insert is `ON CONFLICT DO NOTHING`).
+5. Create the read-only role (Week 3). Paste `db/roles.sql` into the Supabase SQL editor and run it,
+   set the `app_reader` password there (never in the repository), and put its pooler string in
+   `.env` as `APP_DATABASE_URL=...`. Also run `db/alter_winter_term.sql` once, so the database
+   accepts the Winter 2026 entry term. Then prove the role can only read:
+
+   ```
+   python scripts/check_roles.py
+   ```
+
+6. Sync new and changed records (Week 3):
+
+   ```
+   python ingest/sync.py                                       # a manual run
+   python ingest/sync.py --replay data/raw/sync/run_0042.json  # re-merge a saved fetch, no API calls
+   ```
+
+   Each run adds 25 new students and applies a change feed of 40 existing students, logs itself in
+   the `sync_runs` table, and saves its raw fetch to `data/raw/sync/`. Replaying a run's file right
+   after that run should insert 0 and update 0. Don't replay an old file: it would put old values back.
+7. The schedule. `.github/workflows/sync.yml` runs the sync twice a day (cron `17 */12 * * *`, about
+   6:17 am and pm Central; GitHub often starts it late) and can be started by hand from the Actions
+   tab. It needs two repository secrets: `DATABASE_URL` (owner, Session pooler) and
+   `MOCKAROO_API_KEY`. Each run's raw fetch is kept as a 30-day artifact.
+8. Check on the data (all connect as the read-only role):
+
+   ```
+   python scripts/status.py                 # last successful update, and the last 7 days of runs
+   python scripts/run_quality_checks.py     # data-quality checks E1-E6 from db/quality_checks.sql
+   python evals/check_reference.py --compare  # golden questions, compared with the last snapshot
+   ```
+
+### What's in each folder so far
+
+| Path | What it does | Week |
+|---|---|---|
+| `ingest/fetch.py`, `ingest/schemas.py` | First full fetch from Mockaroo, and the field definitions | 1 |
+| `ingest/load.py` | Loads the raw JSON into the tables | 2 |
+| `ingest/sync.py` | Scheduled sync: new students, change feed, run log, `--replay` | 3 |
+| `db/schema.sql`, `db/queries.sql` | The 8 tables, and the decision queries | 2 |
+| `db/roles.sql`, `db/alter_winter_term.sql` | The read-only `app_reader` role; the Winter term fix | 3 |
+| `db/quality_checks.sql` | The data-quality checks behind `docs/data_quality.md` | 3 |
+| `scripts/check_setup.py`, `scripts/check_db.py` | Setup and connection checks | 0&ndash;2 |
+| `scripts/check_roles.py`, `scripts/status.py`, `scripts/run_quality_checks.py` | Role proof, data status, quality checks | 3 |
+| `evals/golden_questions.csv`, `evals/check_reference.py` | Golden questions and their reference answers; snapshots in `evals/reference_runs/` | 3 |
+| `.github/workflows/sync.yml` | The twice-daily sync | 3 |
+
 ## Credits
 
 - Fake data generated with [Mockaroo](https://www.mockaroo.com/). Its
