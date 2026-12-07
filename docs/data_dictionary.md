@@ -137,3 +137,84 @@ Sciences, not in Allied Health or HPER.
 - **Does this data describe real, identifiable people?** No, all data is generated, with the exception of the departments and subjects from the school website, which is public knowledge. This does not impact FERPA once this project goes public.
 - **Worst realistic harm if it leaked or were misread?** There is no risk if something is leaked. I considered an issue arising from someone reading the dataset and thinking that the email addresses were real so we changed that to make it @example.edu for faculty, and @students.example.edu for students.
 - **Who should be allowed to read or change these records?** Only I will be allowed to change these records. Anyone can technically see the data on my public website but no one but me will access this database. This is because it is using dummy data. 
+
+---
+
+## Lineage (Week 3)
+
+How one student record travels from Mockaroo to the tables. Every step is in
+[ingest/sync.py](../ingest/sync.py) unless noted.
+
+```
+GitHub Actions (cron "17 */12 * * *", or the Run workflow button)
+  └─ python ingest/sync.py --trigger schedule|manual        connects as the owner (DATABASE_URL)
+       1. sync_runs: insert a row 'failed' / "run did not finish", committed on its own
+       2. watermark = highest student_id in students
+       3. Mockaroo request A: 25 new students, IDs watermark+1 ..., entry_term "Winter 2026"
+          Mockaroo request B: change feed of 40 existing student_ids (mentoring_need, mentor_faculty_id)
+       4. both batches saved as-is to data/raw/sync/run_NNNN.json (Actions keeps it 30 days as an artifact)
+       5. check_records (ingest/fetch.py): required fields present, values in the allowed lists;
+          unusable change records are dropped and counted
+       6. ONE transaction:
+            new students ──► students         department → department_code, subject_area → program_name,
+                                              entry_term → entry_term_start (load.term_start),
+                                              whole record → raw (jsonb); on conflict do nothing
+                         ──► mentor_assignments  mentor_faculty_id → faculty_pk (missing key = waiting)
+            change feed  ──► students.mentoring_need   only if different; last_updated_at = now()
+                         ──► mentor_assignments  upsert on student_pk if a different mentor;
+                                                 delete the row if the mentor is missing
+       7. sync_runs row updated: status, finished_at, fetched / inserted / updated, error_message
+  └─ the job exits non-zero on failure, so GitHub shows a red ✗ and emails me
+Readers: app_reader (scripts/status.py, evals/check_reference.py, the website) can only SELECT.
+```
+
+Not re-fetched: faculty, departments, programs and focus areas. They were loaded once by
+`ingest/load.py` (Week 2) and stay fixed. Students' names, emails and other fields never change after
+insert, because Mockaroo would invent a different person for the same ID.
+
+Known gap: `students.raw` keeps the record as first inserted, so after a change-feed update
+`raw->>'mentoring_need'` no longer matches the column (E4f in data_quality.md). The column is the truth.
+
+## Freshness guarantee
+
+- **Schedule:** every 12 hours (00:17 and 12:17 UTC). A run takes 8–21 seconds.
+- **What actually happens:** GitHub starts scheduled runs late and sometimes skips them. Runs 8–33
+  (Nov 17–30) came about every 12 hours (gaps 10–13 h, one of 21 h). Since Dec 1 only about one
+  run a day has happened (gaps of 17.7, 32.8, 28.2 and 22.4 hours).
+- **Guarantee: the data is never more than 36 hours old** when the schedule is healthy. 36 h covers
+  the worst observed gap (32.8 h, Dec 1–2) plus a margin. If the newest successful run in sync_runs
+  is older than that, something is wrong (failed runs, a disabled workflow, a paused database),
+  and the website and chatbot must say the data is stale.
+- **Worst case if it breaks:** unlimited until someone notices. A failed run emails me; a run that
+  never starts sends nothing, which is why the freshness check reads sync_runs instead of trusting
+  the schedule.
+
+## Change log (what the scheduled runs taught me)
+
+- **Nov 17:** GitHub starts "17 */12" runs about an hour late (13:23 and 01:29 UTC, not 12:17 and 00:17).
+- **Nov 18, run 9:** updated 39, not 40, and a few later runs did the same (run 38 on Dec 5). A change
+  record that repeats a student's current values isn't counted, because the sync only counts real
+  changes (`apply_changes` in ingest/sync.py).
+
+- **Since Dec 1:** GitHub skips about half of the scheduled runs, so the "twice a day" in data_quality.md
+  is now closer to once a day. This is what set the 36-hour freshness guarantee. GitHub skipped runs December
+  1st-4th and has recovered from December 5th.
+- **The data keeps growing:** 25 Winter 2026 students per run, so 1,300 students on Dec 4 (800 in
+  Winter 2026, which hasn't started yet). Counts in any doc are only true on their date.
+- **Capacity got worse with every run:** 56 of 60 faculty were over max_mentees on Nov 19; on Dec 4
+  all 60 are (golden question Q01). The random mentor assignments ignore capacity.
+- **Mentors disappear:** about 10% of change records remove a mentor, so students move back to
+  waiting. There is no history table, so the database can't say who someone's mentor used to be. This is something that I would like to address and probably would before I implemented this in real time.
+
+## Ownership
+
+If this were a college system:
+
+| Role | Who | Gets alerted when |
+|---|---|---|
+| Pipeline owner (sync code, schedule, secrets) | IT / institutional research data team | Any failed run (GitHub email), or no successful run in 36 h |
+| Data owner (what the fields mean, priority rules) | Mentor program committee chair (me today) | Data older than 36 h, or a quality check crosses a threshold (e.g. unwilling mentors with mentees) |
+| Users | Committee members, advisors | Stale-data warning on the website |
+
+Today all three are me: GitHub emails me when a run fails, and `python scripts/status.py` shows the
+last successful run.
