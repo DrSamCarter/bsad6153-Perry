@@ -180,16 +180,26 @@ def suggested_mentors_view():
 
     records = as_records(columns, rows)
     no_match = sum(1 for r in records if r["suggested_mentor_id"] is None)
-    col1, col2 = st.columns(2)
+    non_athletes = sum(1 for r in records if not r["athlete"])
+    col1, col2, col3 = st.columns(3)
     col1.metric("Students waiting", len(records))
-    col2.metric("No matching mentors have availability", no_match)
+    col2.metric("Non-athletes waiting", non_athletes)
+    col3.metric("No matching mentors have availability", no_match)
+
+    # Committee priority (added after real use, docs/usage_log.md): open spots go to
+    # non-athletes first, because athletes get mentoring from their coaches. Athletes stay on
+    # the list; they are only moved below the non-athletes. Python's sort keeps the existing
+    # order (entry term, then student ID) within each group.
+    if st.checkbox("List non-athletes first (committee priority)", value=True):
+        records = sorted(records, key=lambda r: r["athlete"])
     st.info(
         "These are **suggestions, not assignments**. Nobody is assigned until the committee "
         "decides. Each student is matched on their own, so a mentor with only a few open spots "
         "may be suggested to more students than they can take.",
         icon=":material/lightbulb:",
     )
-    student_cols = ["student_id", "student_name", "entry_term", "department_code", "mentoring_need"]
+    student_cols = ["student_id", "student_name", "athlete", "entry_term", "department_code",
+                    "mentoring_need"]
     open_spot_cols = ["suggested_mentor_id", "suggested_mentor", "open_spots", "reason"]
     full_match_cols = ["full_match_mentor", "full_match_load", "full_match_reason"]
     if no_match == len(records):
@@ -206,6 +216,8 @@ def suggested_mentors_view():
         column_config={
             "student_id": "Student ID",
             "student_name": "Student",
+            "athlete": st.column_config.CheckboxColumn(
+                "Athlete", help="On a college athletic team. Checked: athlete."),
             "entry_term": "Entry term",
             "department_code": "Dept",
             "mentoring_need": "Mentoring need",

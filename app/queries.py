@@ -45,6 +45,9 @@ select count(*) from faculty
 #      on the student's need; same program, then same department) but including mentors who are
 #      already full, least overloaded first. Added 2026-12-07 because every mentor is currently
 #      over capacity, so the first suggestion is blank for everyone.
+#   3. the student's athlete status. Added 2026-12-07 after real use (docs/usage_log.md): the
+#      committee wants open spots to go to non-athletes first, since athletes are mentored by
+#      their coaches. The page lists non-athletes first; the order is done on the page, not here.
 # Limitation (noted in Week 2): each student is matched on their own, so one mentor with
 # 2 open spots can be suggested to many students.
 SUGGESTED_MENTORS = """
@@ -65,6 +68,7 @@ select s.student_id,
        s.entry_term,
        s.department_code,
        s.mentoring_need,
+       s.athlete,
        best.faculty_id as suggested_mentor_id,
        best.mentor_name as suggested_mentor,
        best.open_spots,
