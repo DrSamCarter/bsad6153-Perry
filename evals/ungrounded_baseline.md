@@ -274,5 +274,5 @@ fewer own-department matches").
 
 I do understand the fact that this gives a very clear, albeit incredibly simplistic, base with which to start from analysis. But if we already know that it's not going to be able to answer the questions without the data, then running it really doesn't do much.
 
-Now, I'm trying to think of some way that this could change, but I don't see how. Even if I went to ChatGPT instead of Gemini, I believe it would still say, "I can't solve this without you telling me something." But it might be interesting to see what ChatGPT says about the last question, and I may do that and test it now. 
+Now, I'm trying to think of some way that this could change, but I don't see how. Even if I went to ChatGPT instead of Gemini, I believe it would still say, "I can't solve this without you telling me something." But it might be interesting to see what ChatGPT says about the last question, and I may do that and test it now.  It said "no" confidently instead of saying it needed my data. 
 
