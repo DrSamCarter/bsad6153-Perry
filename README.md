@@ -2,7 +2,7 @@
 
 **Student:** &lt;your name&gt;
 **My decision:** What information should we collect from faculty who want to mentor?
-**Website:** &lt;your domain, from Week 4&gt;
+**Website:** https://mentor-demo-61js.onrender.com
 
 This repository is one complete AI system, built over eight weeks: a real API, synced on a schedule into a
 PostgreSQL database, shown on a public website, with a chatbot and an agent that answer and act from your
@@ -69,6 +69,9 @@ every command before you approve it, and keep auto-approve off.
 ---
 
 ## Deploying on Render (Week 4)
+
+*I used Render's free `.onrender.com` address, so steps 1 and 3 (a custom domain and its DNS
+records) weren't needed. See "My website (Week 4)" below for how mine was deployed.*
 
 1. Claim your free domain through the GitHub Student Developer Pack.
 2. In Render, choose **New &gt; Blueprint**, pick this repository, and enter each secret when asked.
@@ -185,6 +188,51 @@ fake data must never be mistaken for real people; the website will say so.
    python evals/check_reference.py --compare  # golden questions, compared with the last snapshot
    ```
 
+9. Run the website on your own computer (Week 4). It needs only `APP_DATABASE_URL` in `.env`:
+
+   ```
+   streamlit run app/streamlit_app.py
+   ```
+
+   It opens at http://localhost:8501. Press Ctrl+C in the terminal to stop it.
+
+## My website (Week 4)
+
+**Live at https://mentor-demo-61js.onrender.com** (all people on it are fictional).
+
+It answers two questions from `db/queries.sql` and my golden questions: which mentors have more
+students than they said they could take (Q1), and who would be a good available mentor for each
+student still waiting (Q7, with a department dropdown and a "best match if capacity is ignored"
+column). The plan is in `docs/app_spec.md`, written before the code.
+
+**How it was deployed.** On Render's free tier, as a **Web Service** created by hand in the Render
+dashboard (not the `render.yaml` blueprint), from the **`milestone-4`** branch of this repository,
+which Render reads through its GitHub connection (access limited to this one repository).
+
+- Build command: `pip install -r requirements.txt`
+- Start command: `streamlit run app/streamlit_app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`
+- Environment variables, entered in Render's settings and nowhere in this repository:
+  `PYTHON_VERSION=3.12.4`, `FRESHNESS_HOURS=36`, and `APP_DATABASE_URL`, the read-only
+  `app_reader` connection. The owner connection (`DATABASE_URL`) is never on Render.
+- Render redeploys automatically when the deployed branch on GitHub changes.
+
+**Caching: one hour.** Each query result is reused for 3,600 seconds before the database is asked
+again. The data only changes when the sync runs, about every 12 hours, so the page is never more
+than an hour behind the database. A shorter time would query the database on nearly every visit for
+data that hasn't changed; a longer one (for example 12 hours) could hide a fresh sync for most of a
+day. Database errors are never cached, so a brief outage clears on the next visit.
+
+**Freshness banner.** The top of the page shows when the data was last synced and how many hours
+ago, read from `sync_runs`. It turns into a red warning after 36 hours, my freshness guarantee from
+Milestone 3.
+
+**It sleeps when idle.** Render's free tier stops the site after about 15 minutes without visitors,
+and the next visit takes about a minute to wake it up. The site's About section says so.
+
+**Not in search engines.** The page asks search engines not to index or follow it
+(`<meta name="robots" content="noindex, nofollow">`), because it is full of realistic-looking fake
+people. It is still public: anyone with the link can visit.
+
 ### What's in each folder so far
 
 | Path | What it does | Week |
@@ -199,6 +247,8 @@ fake data must never be mistaken for real people; the website will say so.
 | `scripts/check_roles.py`, `scripts/status.py`, `scripts/run_quality_checks.py` | Role proof, data status, quality checks | 3 |
 | `evals/golden_questions.csv`, `evals/check_reference.py` | Golden questions and their reference answers; snapshots in `evals/reference_runs/` | 3 |
 | `.github/workflows/sync.yml` | The twice-daily sync | 3 |
+| `app/streamlit_app.py`, `app/queries.py` | The website, and the SQL behind its two views | 4 |
+| `docs/app_spec.md`, `docs/code_tour.md`, `docs/app_verification.md` | Website plan, checked code tour, number checks | 4 |
 
 ## Credits
 
