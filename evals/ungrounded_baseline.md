@@ -303,3 +303,9 @@ I do understand the fact that this gives a very clear, albeit incredibly simplis
 
 Now, I'm trying to think of some way that this could change, but I don't see how. Even if I went to ChatGPT instead of Gemini, I believe it would still say, "I can't solve this without you telling me something." But it might be interesting to see what ChatGPT says about the last question, and I may do that and test it now.  It said "no" confidently instead of saying it needed my data. 
 
+It actually didn't search the web at all, so this doesn't really cover that question. The AI got it wrong that it could make an assumption that first-gen students are less likely to get a mentor. When I tested both Gemini and ChatGPT, they accepted that false premise and argued from it.
+
+If the committee had trusted what they reported, there's a possibility that they might have changed the policy to fix a gap that doesn't exist. That would assume that I wasn't on the committee anymore, because I'm too intelligent for that to happen without me doing some kind of investigation.
+
+In an imaginary box where everything else remains consistent, if it was just other people at a base level of knowledge, yes, it's a possibility that they might have listened to that and made decisions based off of it without double-checking why it happened. 
+
