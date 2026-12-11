@@ -145,3 +145,41 @@ create table if not exists sync_runs (
 
 -- status.py asks "when did the last successful run finish?" and "what ran this week?"
 create index if not exists sync_runs_started_idx on sync_runs (started_at);
+
+-- ---------------------------------------------------------------- the agent (Week 6)
+
+-- One row = one run of the agent (app/agent.py), started by the Run agent button.
+-- steps holds the full trace: every model call, tool call, row count, and limit check.
+-- Written only by agent_writer; the website (app_reader) may only read it.
+create table if not exists agent_runs (
+    run_id      bigint generated always as identity primary key,
+    started_at  timestamptz not null default now(),
+    finished_at timestamptz,  -- null = still running, or interrupted
+    status      text not null default 'running'
+                check (status in ('running', 'success', 'stopped', 'failed')),
+    goal        text not null,
+    steps       jsonb not null default '[]'::jsonb,
+    tokens_in   integer not null default 0 check (tokens_in >= 0),
+    tokens_out  integer not null default 0 check (tokens_out >= 0),
+    cost_usd    numeric(10, 4) not null default 0 check (cost_usd >= 0),
+    check (finished_at is null or finished_at >= started_at)
+);
+
+-- One row = one proposed overflow mentor group, waiting for a person to accept or reject it.
+-- The agent can insert only run_id, content and evidence (see roles.sql), so every
+-- proposal starts as 'pending'; only the reviewer in the app can change the status.
+create table if not exists agent_proposals (
+    proposal_id   bigint generated always as identity primary key,
+    run_id        bigint not null references agent_runs (run_id),
+    created_at    timestamptz not null default now(),
+    content       text not null,
+    evidence      jsonb not null,  -- record IDs and the tool calls behind the proposal
+    status        text not null default 'pending'
+                  check (status in ('pending', 'accepted', 'rejected')),
+    reviewed_at   timestamptz,
+    reviewer_note text,
+    -- A reviewed proposal must say when; a pending one can't have been reviewed.
+    check ((status = 'pending') = (reviewed_at is null))
+);
+
+create index if not exists agent_proposals_run_idx on agent_proposals (run_id);

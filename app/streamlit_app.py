@@ -1,11 +1,12 @@
-"""Faculty-student mentor groups: the public website (Milestones 4-5). Run it locally from the
+"""Faculty-student mentor groups: the public website (Milestones 4-6). Run it locally from the
 project folder:
 
     streamlit run app/streamlit_app.py
 
 Rules this file follows:
   * It connects ONLY as the read-only role (APP_DATABASE_URL), never as the owner, so it
-    can't change any data.
+    can't change any data. Its one write (Week 6) is accepting or rejecting an agent
+    proposal, which the database allows only on the three review columns.
   * Every query is fixed text from app/queries.py; a visitor's choice goes in as a parameter.
   * Visitors never see a raw error: only a plain sentence.
   * Anything that spends money (the chatbot) or acts (the agent) sits behind the sign-in.
@@ -19,6 +20,7 @@ import psycopg
 import streamlit as st
 from dotenv import load_dotenv
 
+import agent
 import chatbot
 import queries
 
@@ -322,6 +324,112 @@ def chatbot_section():
         st.rerun()
 
 
+def _show_agent_trace(steps):
+    """The run's full trace: what the agent said, every tool call, rows, tokens and cost."""
+    for step in steps or []:
+        if step.get("final"):
+            st.caption(f"Finished: {step.get('status')}"
+                       + (f" ({step['stop_reason']})" if step.get("stop_reason") else "")
+                       + f" · proposals saved: {step.get('proposal_ids') or 'none'}")
+            for r in step.get("rejections") or []:
+                st.caption(f"Rejected by the code's evidence check: {r['reason']}")
+            continue
+        if step.get("limit_stop"):
+            st.markdown(f"**Stopped by a limit in code:** {step['limit_stop']}")
+            continue
+        st.markdown(f"**Step {step['step']}** · `{step['stop_reason']}` · "
+                    f"{step['input_tokens']:,}/{step['output_tokens']:,} tokens · "
+                    f"\\${step['cost_usd']:.4f} · {step['seconds']} s")
+        if step.get("model_text"):
+            st.caption(step["model_text"].replace("$", "\\$"))
+        for call in step.get("tool_calls") or []:
+            outcome = call["error"] if call["error"] else f"{call['rows']} rows"
+            st.code(f"{call['tool']}({call['arguments']}) -> {outcome}", language=None)
+
+
+def agent_section():
+    st.subheader("Agent: propose overflow mentor groups")
+    st.caption(
+        "Every willing mentor is already over the number of mentees they offered. The agent "
+        "proposes overflow groups instead: up to about 60 waiting students who share one "
+        "mentoring need, led by three willing co-mentors whose focus matches. It can only "
+        "propose; nothing changes until you accept a proposal below. (Demo data.)")
+    try:
+        departments = as_records(*fetch(queries.DEPARTMENTS))
+    except DataUnavailable:
+        departments = []
+    codes = [""] + sorted(r["department_code"] for r in departments)
+    with st.form("run_agent"):
+        department = st.selectbox(
+            "Students waiting in", codes,
+            format_func=lambda c: "All departments" if not c else c)
+        size = st.number_input("Maximum group size", min_value=agent.GROUP_SIZE_RANGE[0],
+                               max_value=agent.GROUP_SIZE_RANGE[1],
+                               value=agent.DEFAULT_GROUP_SIZE, step=5)
+        note = st.text_area("Note for this run (optional)", max_chars=agent.MAX_NOTE_CHARS)
+        start = st.form_submit_button("Run agent")
+    if start:
+        with st.status("The agent is working...", expanded=True) as box:
+            result = agent.run_agent(department or None, int(size), note,
+                                     on_step=lambda text: box.write(text))
+            label = (f"Run {result.get('run_id', '')} {result['status']}: "
+                     f"{len(result.get('proposal_ids') or [])} proposal(s), "
+                     f"about ${result.get('cost_usd', 0):.2f}")
+            box.update(label=label, state="complete" if result["ok"] else "error",
+                       expanded=False)
+        if result.get("summary"):
+            st.markdown(result["summary"].replace("$", "\\$"))
+        elif result.get("message"):
+            st.warning(result["message"])
+
+    try:
+        proposals = agent.list_proposals()
+        runs = agent.list_runs()
+    except (chatbot.DataUnavailable, psycopg.Error):
+        st.info("The agent's proposals are unavailable right now.")
+        return
+
+    st.markdown("**Proposals** (pending first)")
+    if not proposals:
+        st.caption("No proposals yet. Run the agent above.")
+    for p in proposals:
+        ev = p["evidence"] or {}
+        title = (f"#{p['proposal_id']} · {p['status']} · {ev.get('focus_area', '')} "
+                 f"(part {ev.get('part', '?')}) · {len(ev.get('student_ids', []))} students")
+        with st.expander(title, expanded=p["status"] == "pending"):
+            st.markdown(p["content"].replace("$", "\\$"))
+            st.caption("Evidence (checked by the code before saving): co-mentors "
+                       + ", ".join(f"{m['name']} (ID {m['faculty_id']})"
+                                   for m in ev.get("co_mentors", []))
+                       + f"; students {ev.get('student_ids')}; sync run {ev.get('sync_run_id')}; "
+                       + f"from agent run {p['run_id']}.")
+            if p["status"] == "pending":
+                review_note = st.text_input("Reviewer note", key=f"note_{p['proposal_id']}")
+                accept, reject = st.columns(2)
+                decision = None
+                if accept.button("Accept", key=f"accept_{p['proposal_id']}"):
+                    decision = "accepted"
+                if reject.button("Reject", key=f"reject_{p['proposal_id']}"):
+                    decision = "rejected"
+                if decision:
+                    try:
+                        agent.review_proposal(p["proposal_id"], decision, review_note)
+                    except psycopg.Error:
+                        st.error("That review couldn't be saved. Please try again.")
+                    else:
+                        st.rerun()
+            else:
+                st.caption(f"{p['status'].capitalize()} {p['reviewed_at']:%Y-%m-%d %H:%M} UTC"
+                           + (f": {p['reviewer_note']}" if p["reviewer_note"] else ""))
+
+    st.markdown("**Recent agent runs**")
+    for r in runs:
+        with st.expander(f"Run {r['run_id']} · {r['status']} · {r['started_at']:%Y-%m-%d %H:%M} "
+                         f"UTC · \\${float(r['cost_usd']):.4f}"):
+            st.caption(r["goal"])
+            _show_agent_trace(r["steps"])
+
+
 def about_section():
     with st.expander("About this site", expanded=False):
         st.markdown(
@@ -359,5 +467,7 @@ if signed_in():
         st.session_state["chat_history"] = []
         st.rerun()
     chatbot_section()
+    st.divider()
+    agent_section()
 
 about_section()

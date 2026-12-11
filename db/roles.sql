@@ -48,13 +48,51 @@ grant select on sync_runs to app_reader;
 
 
 -- ---------------------------------------------------------------------------
--- Week 6: the agent's own role (see the Week 6 page for the exact grants).
--- create role agent_writer login;
--- grant usage on schema public to agent_writer;
--- grant select on <your data tables>, sync_runs, agent_runs, agent_proposals to agent_writer;
--- grant insert on agent_runs, agent_proposals to agent_writer;
--- grant update on agent_runs to agent_writer;
+-- agent_writer (Week 6): the agent's own role (app/agent.py, AGENT_DATABASE_URL).
+-- It can read the data, record its own runs, and create proposals. It can't change
+-- any data table, and it can't approve a proposal: it may insert only run_id,
+-- content and evidence, so every proposal starts as 'pending', and it has no
+-- UPDATE on agent_proposals at all. Set its password in the SQL editor:
 --
--- Week 6: the one write your website may do, which covers only the review columns.
--- grant select on agent_runs, agent_proposals to app_reader;
--- grant update (status, reviewed_at, reviewer_note) on agent_proposals to app_reader;
+--     alter role agent_writer with password '...long random password...';
+-- ---------------------------------------------------------------------------
+do $$
+begin
+    if not exists (select from pg_roles where rolname = 'agent_writer') then
+        create role agent_writer login;
+    end if;
+end
+$$;
+
+grant usage on schema public to agent_writer;
+
+grant select on
+    departments,
+    programs,
+    mentoring_focus_areas,
+    faculty,
+    students,
+    faculty_focus_areas,
+    faculty_subjects,
+    mentor_assignments,
+    sync_runs,
+    agent_runs,
+    agent_proposals
+to agent_writer;
+
+-- Its run log: start a run, then update it with the trace, totals and status.
+grant insert, update on agent_runs to agent_writer;
+
+-- Proposals: only these three columns. status, reviewed_at and reviewer_note
+-- take their defaults (pending, null, null), so the agent can't insert an
+-- already-accepted proposal.
+grant insert (run_id, content, evidence) on agent_proposals to agent_writer;
+
+
+-- ---------------------------------------------------------------------------
+-- Week 6: app_reader may see the agent's work, and its ONE write: the reviewer in
+-- the app accepts or rejects a proposal, which touches only the review columns.
+-- It still can't change a proposal's content or evidence, or any data table.
+-- ---------------------------------------------------------------------------
+grant select on agent_runs, agent_proposals to app_reader;
+grant update (status, reviewed_at, reviewer_note) on agent_proposals to app_reader;
