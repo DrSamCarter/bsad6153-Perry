@@ -1,4 +1,4 @@
-"""Faculty-student mentor groups: the public website (Milestone 4). Run it locally from the
+"""Faculty-student mentor groups: the public website (Milestones 4-5). Run it locally from the
 project folder:
 
     streamlit run app/streamlit_app.py
@@ -19,6 +19,7 @@ import psycopg
 import streamlit as st
 from dotenv import load_dotenv
 
+import chatbot
 import queries
 
 # Locally, secrets come from .env. On Render they come from the service's environment settings.
@@ -247,7 +248,7 @@ def signed_in():
         return True
     expected = os.environ.get("APP_PASSWORD", "")
     if not expected:
-        st.info("The assistant isn't available yet (coming in Milestone 5).")
+        st.info("The assistant isn't available right now (no sign-in password is configured).")
         return False
     with st.form("sign_in"):
         attempt = st.text_input("Password", type="password")
@@ -259,6 +260,66 @@ def signed_in():
             else:
                 st.error("That password is incorrect.")
     return False
+
+
+def show_trace(result):
+    """The "show your work" expander: every step, tool call, row count, token and cost."""
+    with st.expander("How this answer was made"):
+        st.caption(
+            f"Model {result['model']} · {result['seconds']} s · "
+            f"{result['input_tokens']:,} input + {result['output_tokens']:,} output tokens · "
+            f"about ${result['cost_usd']:.4f}"
+        )
+        if result["stale_warning"]:
+            st.caption("The stale-data warning was added by the code's freshness check.")
+        if not result["trace"]:
+            st.write("No AI call was made.")
+        for step in result["trace"]:
+            st.markdown(
+                f"**Step {step['step']}** · stop reason `{step['stop_reason']}` · "
+                f"{step['input_tokens']:,}/{step['output_tokens']:,} tokens · "
+                f"\\${step['cost_usd']:.4f} · {step['seconds']} s"
+            )
+            for call in step["tool_calls"]:
+                outcome = f"error: {call['error']}" if call["error"] else f"{call['rows']} rows"
+                st.code(f"{call['tool']}({call['arguments']}) -> {outcome}", language=None)
+                ids = call.get("ids") or {}
+                for name, values in ids.items():
+                    if values:
+                        shown = ", ".join(str(v) for v in values[:20])
+                        more = f" … and {len(values) - 20} more" if len(values) > 20 else ""
+                        st.caption(f"Records used ({name}): {shown}{more}")
+
+
+def chatbot_section():
+    st.subheader("Ask the data")
+    st.caption(
+        "Answers come only from this site's database, through five read-only tools. Each "
+        "question is answered on its own (no memory of earlier questions). Every answer ends "
+        "with its sources; open **How this answer was made** to see the trace."
+    )
+    history = st.session_state.setdefault("chat_history", [])
+    for question, result in history:
+        with st.chat_message("user"):
+            st.text(question)
+        with st.chat_message("assistant"):
+            # Escape $ so Streamlit doesn't treat dollar amounts as math.
+            st.markdown(result["answer"].replace("$", "\\$"))
+            show_trace(result)
+
+    asked = len(history)
+    if asked >= chatbot.MAX_QUESTIONS_PER_SESSION:
+        st.info(f"You've reached the limit of {chatbot.MAX_QUESTIONS_PER_SESSION} questions "
+                "for this session. Sign out and back in to start a new session.")
+        return
+    st.caption(f"{chatbot.MAX_QUESTIONS_PER_SESSION - asked} questions left in this session.")
+    question = st.chat_input("Ask about mentors, waiting students or capacity",
+                             max_chars=chatbot.MAX_QUESTION_CHARS)
+    if question:
+        with st.spinner("Looking it up..."):
+            result = chatbot.ask(question)
+        history.append((question, result))
+        st.rerun()
 
 
 def about_section():
@@ -293,9 +354,10 @@ st.divider()
 
 st.header("Assistant")
 if signed_in():
-    st.write("The chatbot (Milestone 5) and agent (Milestone 6) will go here.")
     if st.button("Sign out"):
         st.session_state["signed_in"] = False
+        st.session_state["chat_history"] = []
         st.rerun()
+    chatbot_section()
 
 about_section()

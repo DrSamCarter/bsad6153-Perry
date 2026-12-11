@@ -196,6 +196,21 @@ fake data must never be mistaken for real people; the website will say so.
 
    It opens at http://localhost:8501. Press Ctrl+C in the terminal to stop it.
 
+10. Turn on the chatbot (Week 5). Add two more lines to `.env`: `ANTHROPIC_API_KEY=...` (a key used
+    only for this project, from the Claude Console with prepaid credit and auto-reload off) and
+    `APP_PASSWORD=...` (the sign-in password for the chatbot). Restart the website, sign in under
+    **Assistant**, and type in the box at the bottom of the window.
+11. Run the evaluation (Week 5). This asks the chatbot every golden question and costs roughly
+    $0.50&ndash;$1.00 for all 18:
+
+    ```
+    python evals/run_evals.py                  # all questions -> evals/results/m5.csv
+    python evals/run_evals.py --only Q06 Q07   # just some, e.g. to re-check a fix
+    python evals/make_grading_sheet.py         # a readable sheet for grading by hand
+    ```
+
+    Grades are added by hand (`evals/results/m5_grades.md`); the code never grades.
+
 ## My website (Week 4)
 
 **Live at https://mentor-demo-61js.onrender.com** (all people on it are fictional).
@@ -233,6 +248,28 @@ and the next visit takes about a minute to wake it up. The site's About section 
 (`<meta name="robots" content="noindex, nofollow">`), because it is full of realistic-looking fake
 people. It is still public: anyone with the link can visit.
 
+## My chatbot (Week 5)
+
+**"Ask the data"** is under **Assistant** on the website, behind a password sign-in
+(`APP_PASSWORD`); signed-out visitors see only the data views. It runs on the Claude API
+(`claude-opus-5-5`) with $5 of prepaid credit and auto-reload off, so the balance is a hard
+spending cap.
+
+- **It can't touch the database directly.** It gets five narrow tools in `app/chatbot.py`, each a
+  fixed, parameterized query run as the read-only `app_reader`, with inputs checked in code and at
+  most 50 rows: `get_data_freshness`, `get_mentor_capacity`, `get_student_group_summary`,
+  `get_students` and `get_focus_area_coverage`.
+- **Grounding:** it answers only from tool results; the code adds the `Sources:` line and any
+  stale-data warning; under each answer, **How this answer was made** shows the tool calls, row
+  counts, record IDs, tokens, cost and time. The rules, the "never" list and how each is enforced
+  are in `docs/chatbot_rules.md`, with 10 break-it attempts.
+- **Limits in code:** 1,000-character questions, 20 questions per session, 6 model calls and
+  4,000 tokens per answer; rate limits and the spending cap show a friendly message.
+- **Evaluation:** `docs/eval_m5.md` (results, cost, three failures traced to causes).
+
+**Deployment now:** Render deploys from the **`milestone-5`** branch, with `ANTHROPIC_API_KEY` and
+`APP_PASSWORD` added to its environment settings (never in this repository).
+
 ### What's in each folder so far
 
 | Path | What it does | Week |
@@ -249,6 +286,9 @@ people. It is still public: anyone with the link can visit.
 | `.github/workflows/sync.yml` | The twice-daily sync | 3 |
 | `app/streamlit_app.py`, `app/queries.py` | The website, and the SQL behind its two views | 4 |
 | `docs/app_spec.md`, `docs/code_tour.md`, `docs/app_verification.md` | Website plan, checked code tour, number checks | 4 |
+| `app/chatbot.py` | The chatbot: five read-only tools, limits, the question loop | 5 |
+| `evals/run_evals.py`, `evals/make_grading_sheet.py`, `evals/results/` | Evaluation runner, grading sheet, results and my grades | 5 |
+| `docs/chatbot_rules.md`, `docs/eval_m5.md` | Chatbot rules and break-it attempts; evaluation report | 5 |
 
 ## Credits
 
