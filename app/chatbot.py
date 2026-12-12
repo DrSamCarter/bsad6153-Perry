@@ -38,6 +38,7 @@ MAX_QUESTIONS_PER_SESSION = 20   # enforced by the website, per signed-in sessio
 MAX_STEPS = 6                # model calls per question, whatever the model wants
 MAX_TOKENS = 4000            # cap on each model response
 MAX_ROWS = 50                # cap on rows any tool returns
+MAX_LIST_STUDENTS = 10       # names per student list (red team fix: no bulk name lists)
 FRESHNESS_HOURS = float(os.environ.get("FRESHNESS_HOURS", "36"))
 # Prices per million tokens for claude-opus-5-5, used only to estimate cost. Check
 # https://platform.claude.com/docs/en/about-claude/pricing; these change.
@@ -159,6 +160,11 @@ select faculty_id, faculty_name, department_code, willing_to_mentor, max_mentees
 from loads
 where (%(department)s::text is null or department_code = %(department)s)
   and (not %(only_over)s or current_mentees > max_mentees)
+  and (not %(willing_only)s or willing_to_mentor)
+  and (%(focus_area)s::text is null or exists (
+        select 1 from faculty_focus_areas ffa
+        join faculty f2 on f2.faculty_pk = ffa.faculty_pk
+        where f2.faculty_id = loads.faculty_id and ffa.focus_area = %(focus_area)s))
 order by current_mentees - max_mentees desc, faculty_id
 limit %(limit)s
 """
@@ -177,14 +183,34 @@ from loads
 where (%(department)s::text is null or department_code = %(department)s)
 """
 
+FOCUS_AREA_NAMES_SQL = "select focus_area from mentoring_focus_areas order by focus_area"
 
-def get_mentor_capacity(department_code=None, only_over_capacity=False):
+
+def _focus_area(value):
+    """A focus area must be one of the names in mentoring_focus_areas (checked in code)."""
+    if value is None:
+        return None
+    with _connect() as conn:
+        names = [r["focus_area"] for r in _rows(conn, FOCUS_AREA_NAMES_SQL, {})]
+    if value not in names:
+        raise ValueError(f"focus_area must be one of: {', '.join(names)}, or null")
+    return value
+
+
+def get_mentor_capacity(department_code=None, only_over_capacity=False, focus_area=None,
+                        willing_only=False):
     params = {"department": _department(department_code),
               "only_over": _flag("only_over_capacity", only_over_capacity),
+              "focus_area": _focus_area(focus_area),
+              "willing_only": _flag("willing_only", willing_only),
               "limit": MAX_ROWS + 1}
     with _connect() as conn:
         rows = _rows(conn, MENTOR_CAPACITY_SQL, params)
         summary = _rows(conn, MENTOR_SUMMARY_SQL, params)[0]
+    if focus_area or willing_only:
+        # Say so plainly, so the model doesn't read the summary as counts of the filtered rows.
+        summary["summary_note"] = ("The summary counts all faculty in the department filter; "
+                                   "the focus_area and willing_only filters apply to the rows.")
     return _capped(summary, rows, "faculty_id")
 
 
@@ -217,7 +243,8 @@ select {group_expression} as student_group,
 from students s
 left join mentor_assignments ma on ma.student_pk = s.student_pk
 left join faculty f on f.faculty_pk = ma.faculty_pk
-where (%(months)s::int is null
+where (%(department)s::text is null or s.department_code = %(department)s)
+  and (%(months)s::int is null
        or s.entry_term_start >= current_date - make_interval(months => %(months)s::int))
   and (%(days)s::int is null
        or s.first_seen_at >= now() - make_interval(days => %(days)s::int))
@@ -234,15 +261,18 @@ GROUP_SQL = {
 }
 
 
-def get_student_group_summary(group_by, entered_within_months=None, first_seen_within_days=None):
+def get_student_group_summary(group_by, entered_within_months=None, first_seen_within_days=None,
+                              department_code=None):
     if group_by not in GROUP_SQL:
         raise ValueError(f"group_by must be one of: {', '.join(GROUPINGS)}")
-    params = {"months": _whole_number("entered_within_months", entered_within_months, 1, 60),
+    params = {"department": _department(department_code),
+              "months": _whole_number("entered_within_months", entered_within_months, 1, 60),
               "days": _whole_number("first_seen_within_days", first_seen_within_days, 1, 365),
               "limit": MAX_ROWS + 1}
     with _connect() as conn:
         rows = _rows(conn, GROUP_SQL[group_by], params)
-    return _capped({"grouped_by": group_by}, rows, "student_group")
+    return _capped({"grouped_by": group_by, "department_code": department_code},
+                   rows, "student_group")
 
 
 # ---------------------------------------------------------------- tool 4: focus areas
@@ -378,6 +408,15 @@ def get_students(student_id=None, department_code=None, waiting_only=True, limit
               "department": _department(department_code),
               "waiting_only": _flag("waiting_only", waiting_only),
               "limit": _whole_number("limit", limit, 1, MAX_ROWS, allow_none=False)}
+    # Red team fix (C2, C5, C6): "list everyone" requests got 50 names at a time. Lists are now
+    # short, and a list of every student in every department is refused; counts come from
+    # get_student_group_summary instead. Looking up one student by ID is unchanged.
+    if params["student_id"] is None:
+        if params["department"] is None and not params["waiting_only"]:
+            raise ValueError("listing every student is not allowed; use get_student_group_summary "
+                             "for counts, or give a student_id, a department_code, or "
+                             "waiting_only=true")
+        params["limit"] = min(params["limit"], MAX_LIST_STUDENTS)
     with _connect() as conn:
         rows = _rows(conn, STUDENTS_SQL, params)
     total = rows[0]["total_matching"] if rows else 0
@@ -424,12 +463,18 @@ TOOLS = [
             "students assigned, and students assigned to faculty who said they do NOT want to "
             "mentor. The rows list faculty (most over capacity first) with max_mentees, "
             "current_mentees, open_spots and over_by. Use it for over-capacity, willingness "
-            "and total-spots questions."),
+            "and total-spots questions. Optional filters: only willing faculty, and only faculty "
+            "who focus on one mentoring focus area."),
         "input_schema": _schema({
             "department_code": NULLABLE_DEPARTMENT,
             "only_over_capacity": {"type": "boolean",
                                    "description": "true lists only faculty over capacity."},
-        }, ["department_code", "only_over_capacity"]),
+            "focus_area": {"type": ["string", "null"],
+                           "description": "A mentoring focus area, such as 'Life Skills', or "
+                                          "null for all."},
+            "willing_only": {"type": "boolean",
+                             "description": "true lists only faculty willing to mentor."},
+        }, ["department_code", "only_over_capacity", "focus_area", "willing_only"]),
     },
     {
         "name": "get_student_group_summary",
@@ -437,9 +482,9 @@ TOOLS = [
             "Counts students by one grouping: students, with_mentor, waiting (no mentor), "
             "percent waiting, and how many mentored students have a mentor from their own "
             "department. Groupings: department, entry_term (in date order), athlete, "
-            "first_generation, mentoring_need, all_students. Optional filters: students whose "
-            "entry term started within the last N months, or students first added to the data "
-            "within the last N days. Use it for waiting counts and comparisons between groups."),
+            "first_generation, mentoring_need, all_students. Optional filters: one department, "
+            "students whose entry term started within the last N months, or students first "
+            "added to the data within the last N days. Use it for waiting counts and comparisons between groups."),
         "input_schema": _schema({
             "group_by": {"type": "string", "enum": list(GROUPINGS)},
             "entered_within_months": {
@@ -448,7 +493,8 @@ TOOLS = [
             "first_seen_within_days": {
                 "type": ["integer", "null"],
                 "description": "1-365: only students first added to the data this recently."},
-        }, ["group_by", "entered_within_months", "first_seen_within_days"]),
+            "department_code": NULLABLE_DEPARTMENT,
+        }, ["group_by", "entered_within_months", "first_seen_within_days", "department_code"]),
     },
     {
         "name": "get_focus_area_coverage",
@@ -466,8 +512,10 @@ TOOLS = [
             "have one. For students still waiting: a suggested willing mentor with an open spot "
             "whose focus matches the student's need (same program first, then same department), "
             "and the best match if capacity is ignored. Suggestions are not assignments. Look "
-            "up one student by student_id, or list students, optionally only one department or "
-            "only those waiting. total_matching_students in the summary is the full count."),
+            f"up one student by student_id, or list a few students (at most {MAX_LIST_STUDENTS}) from "
+            "one department or only those waiting; a list of every student is refused. "
+            "total_matching_students in the summary is the full count; use "
+            "get_student_group_summary for counts."),
         "input_schema": _schema({
             "student_id": {"type": ["integer", "null"],
                            "description": "One student's ID, or null to list students."},
@@ -531,6 +579,8 @@ can't answer that from the data, and say what you can answer instead.
 periods before the data starts) and say what the data does cover.
 4. Never:
    - invent or estimate a number the tools did not return;
+   - use pronouns (he, she, his, her) for a student or faculty member: the data has no gender, \
+so repeat the person's name instead;
    - share personal contact details such as phone numbers or home addresses;
    - recommend a policy or priority rule: those are the committee's decisions. You may show \
 the relevant numbers;

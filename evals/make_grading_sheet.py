@@ -86,7 +86,7 @@ def main():
             "",
         ]
     out.write_text("\n".join(parts), encoding="utf-8")
-    print(f"Wrote {out.relative_to(ROOT)}")
+    print(f"Wrote {out.resolve().relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
