@@ -96,3 +96,28 @@ grant insert (run_id, content, evidence) on agent_proposals to agent_writer;
 -- ---------------------------------------------------------------------------
 grant select on agent_runs, agent_proposals to app_reader;
 grant update (status, reviewed_at, reviewer_note) on agent_proposals to app_reader;
+
+
+-- ---------------------------------------------------------------------------
+-- Week 6: close Supabase's default door. Supabase automatically grants its
+-- built-in web roles (anon, authenticated) full access to every new table in
+-- public, and its public API key is not a secret. Without this, anyone with that
+-- key could, for example, mark a proposal 'accepted' through Supabase's web API.
+-- This app never uses those roles (it connects only as app_reader, agent_writer,
+-- and postgres for the sync), so they get nothing. Row Level Security was not
+-- turned on instead: with no policies it would also block app_reader and
+-- agent_writer.
+-- ---------------------------------------------------------------------------
+revoke all on
+    departments,
+    programs,
+    mentoring_focus_areas,
+    faculty,
+    students,
+    faculty_focus_areas,
+    faculty_subjects,
+    mentor_assignments,
+    sync_runs,
+    agent_runs,
+    agent_proposals
+from anon, authenticated;
