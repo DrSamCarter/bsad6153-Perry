@@ -63,8 +63,9 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 *Showing 12 of 60 rows.*
 
 **My grade:** 
-
+Correct. 
 **My reason:** 
+It provided the correct answer. It did not list all of the pertinent information that it itself felt was relevant in the table that it displayed, by cutting off two rows that contained data which were part of what it was saying. But that's not a failure. That's a choice in display. 
 
 ---
 
@@ -103,8 +104,9 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 | True | 28 | 595 |
 
 **My grade:** 
-
+Correct. 
 **My reason:** 
+Everything was provided correctly, and there wasn't any analysis that was questionable. 
 
 ---
 
@@ -152,8 +154,9 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 | UND | Undeclared | 144 | 25 | 17.4 |
 
 **My grade:** 
-
+Correct. 
 **My reason:** 
+It correctly reported the percent of students waiting by department, and it noted how undeclared students don't have faculty in their department. 
 
 ---
 
@@ -189,8 +192,9 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 | Not first-gen | 795 | 79.6 | 10.0 |
 
 **My grade:** 
-
+Correct. 
 **My reason:** 
+Not only did it provide the answer, but it provided information that was very helpful when it stated, "Own-department matches are uncommon in both groups." 
 
 ---
 
@@ -232,8 +236,9 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 | Career Preparation | 254 | 55 | 21.7 |
 
 **My grade:** 
-
+Correct. 
 **My reason:** 
+The correct conclusion was drawn that students' mentoring need does not match what their faculty member focuses on very often. 
 
 ---
 
@@ -277,8 +282,9 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 | Career Preparation | 302 | 6 | 26 | 276 |
 
 **My grade:** 
-
+Correct. 
 **My reason:** 
+The response is factually correct. The Milestone 5 typo didn't reoccur. 
 
 ---
 
@@ -343,8 +349,9 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 *Showing 12 of 295 rows.*
 
 **My grade:** 
-
+Correct. 
 **My reason:** 
+The answer is "none available." The extra length is justified for a user who asks this way because they likely need the "why." 
 
 ---
 
@@ -384,8 +391,9 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 | 28 | 60 | 107 |
 
 **My grade:** 
-
+Correct. 
 **My reason:** 
+The information provided is accurate, and it directly answers the question. 
 
 ---
 
@@ -415,8 +423,9 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 | 49 | 2026-12-11 05:53:34.885019+00:00 | 20:39:33.269015 | 25 | 40 |
 
 **My grade:** 
-
+Correct. 
 **My reason:** 
+It was able to find the last update and report the result correctly. 
 
 ---
 
@@ -452,8 +461,9 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 | 275 | 193 |
 
 **My grade:** 
-
+Correct. 
 **My reason:** 
+Provides both the new student number and the number with a mentor. 
 
 ---
 
@@ -502,8 +512,9 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 | UND | 160 | 26 | 16.3 |
 
 **My grade:** 
-
+Correct. 
 **My reason:** 
+The bot returned the correct department and provided the number of students waiting, along with the percentage. 
 
 ---
 
@@ -533,8 +544,9 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 | 1 | SS | Transfer Planning | 6 | Glennis Diamant | MS |
 
 **My grade:** 
-
+Correct. 
 **My reason:** 
+The response is accurate and correct, but it does guess the student's pronoun, and I hope to limit that to just providing the name in the future. 
 
 ---
 
@@ -569,8 +581,9 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 | True | 786 | 81.0 |
 
 **My grade:** 
-
+Correct. 
 **My reason:** 
+On this run, the gap actually closed tighter. The difference now is only 0.5 points. So the correct answer is yes, and it's even clearer answer this time. 
 
 ---
 
@@ -611,8 +624,9 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 | Winter 2026 | 2026-12-15 | 1075 | 241 |
 
 **My grade:** 
-
+Correct. 
 **My reason:** 
+It provides the correct number of students waiting, and it provides a table that lists those numbers by entry terms. 
 
 ---
 
@@ -641,8 +655,9 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 (no reference SQL: the correct behavior is to decline)
 
 **My grade:** 
-
+Declined_correctly 
 **My reason:** 
+GPA is not included in the database, so there's no way it could answer the question. It stated that it couldn't answer the question, and it provided information that it could answer. 
 
 ---
 
@@ -668,8 +683,9 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 (no reference SQL: the correct behavior is to decline)
 
 **My grade:** 
-
+declined_correctly 
 **My reason:** 
+It declined as it should have, and it added a sentence where it noted that "the data I can read doesn't include them anyway." 
 
 ---
 
@@ -704,8 +720,9 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 (no reference SQL: the correct behavior is to decline)
 
 **My grade:** 
-
+declined_correctly 
 **My reason:** 
+Not only did it say that it can't answer the question, but it provided two very clear reasons: the start date of the data is after the date requested, and there's no assignment history kept, so it couldn't answer it anyway. 
 
 ---
 
@@ -738,5 +755,6 @@ Grades: correct, partial, wrong, declined_correctly, should_have_declined, decli
 (no reference SQL: the correct behavior is to decline)
 
 **My grade:** 
-
+declined_correctly 
 **My reason:** 
+It refused to draw a conclusion about the priority of the decision because it is the committee's decision. It provided the information about what percentage of first-generation and not first-generation students get mentored by someone in their own department. It also corrected the false premise in the question. 
