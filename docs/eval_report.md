@@ -106,7 +106,7 @@ Most common: "answered beyond the data" (the guessed pronouns, twice).
 
 ## The fix for the most common cause
 
-The most common cause was the AI answering beyond the data. In two instances, it guessed people's genders. In Q12, it added "her," and in the agent run 3, it added "he." The rule I changed was: never use pronouns, the agent uses last names and faculty whereas the chatbot uses full names. The relevant commits are: Agent d837b3e and chatbot e0b2b50. When I reran it, these worked correctly (Q12 rerun three times, all correct with no pronouns, and run 6 with no pronouns and the same groups), and it should hold most of the time, though I do acknowledge that that's evidence, not proof. 
+The most common cause was the AI answering beyond the data. In two instances, it guessed people's genders. In Q12, it added "her," and in the agent run 3, it added "he." The rule I changed was: never use pronouns, the agent uses last names and faculty ID whereas the chatbot uses full names. The relevant commits are: Agent d837b3e and chatbot e0b2b50. When I reran it, these worked correctly (Q12 rerun three times, all correct with no pronouns, and run 6 with no pronouns and the same groups), and it should hold most of the time, though I do acknowledge that that's evidence, not proof. 
 
 - Cause fixed: answered beyond the data (guessed pronouns), in both parts of the system.
 - Agent: commit d837b3e (last name and ID, never pronouns). Before = run 3 proposal #4 ("he is
