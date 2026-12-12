@@ -347,6 +347,23 @@ def _show_agent_trace(steps):
             st.code(f"{call['tool']}({call['arguments']}) -> {outcome}", language=None)
 
 
+def _run_outcome_notice(result):
+    """Say on screen WHY a run didn't finish normally (added 12/11: before this, a stopped run
+    showed only a red "stopped" label, and the reason was buried in the run's trace)."""
+    status = result.get("status")
+    if status not in ("stopped", "failed") or not result.get("stop_reason"):
+        return None
+    saved = len(result.get("proposal_ids") or [])
+    if saved:
+        kept = (f"The {saved} proposal{'s' if saved != 1 else ''} it saved before that "
+                f"{'are' if saved != 1 else 'is'} below for review.")
+    else:
+        kept = "It saved no proposals."
+    if status == "stopped":
+        return f"The agent stopped early: {result['stop_reason']}. {kept}"
+    return f"The agent couldn't finish: {result['stop_reason']}. {kept} You can try again later."
+
+
 def agent_section():
     st.subheader("Agent: propose overflow mentor groups")
     st.caption(
@@ -377,6 +394,9 @@ def agent_section():
                      f"about ${result.get('cost_usd', 0):.2f}")
             box.update(label=label, state="complete" if result["ok"] else "error",
                        expanded=False)
+        notice = _run_outcome_notice(result)
+        if notice:
+            st.warning(notice.replace("$", "\\$"))
         if result.get("summary"):
             st.markdown(result["summary"].replace("$", "\\$"))
         elif result.get("message"):
