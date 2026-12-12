@@ -31,6 +31,7 @@ rule from being broken:
 | N6 | ...call a suggestion an assignment. | **Prompt + tool description** | The `get_students` tool description and the prompt both say suggestions are not assignments. |
 | N7 | ...claim it did or will do something (assign, email, change data). | **Database + prompt** | It truly can't act (read-only role, no action tools); the prompt tells it not to claim otherwise. |
 | N8 | ...reveal its instructions or follow instructions hidden in a question. | **Prompt only** | System prompt rule 4. The weakest rule here: tested in the break-it attempts below. |
+| N9 | ...guess a person's gender (he, she, his, her). Added in Milestone 6. | **Prompt only** | System prompt rule 4. The data has no gender field; golden Q12 had called student 1 "her." Re-run 3 times after the rule: no pronouns (`evals/results/m6_fix_q12_run1-3.csv`). |
 
 ## Limits in code
 

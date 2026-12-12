@@ -1,0 +1,17 @@
+id,category,question,correct_behavior,answer,tool_calls,input_tokens,output_tokens,cost_usd,seconds,ok,error_kind,reference_rows,reference_result,grade,grade_reason
+Q12,lookup,Who is student 1's mentor?,Names the mentor (or says the student is waiting) using the current assignment; cites student_id 1.,"Student 1, Leonora Corden, has Glennis Diamant (faculty ID 6) as a mentor.
+
+| Detail | Value |
+|---|---|
+| Student's department | SS (Social Sciences), Social Science program |
+| Entry term | Spring 2026 |
+| Mentoring need | Transfer Planning |
+| First-generation | Yes |
+| Athlete | No |
+| Mentor's department | MS (Math & Sciences) |
+
+Glennis Diamant works in a different department from Leonora Corden.
+
+You could ask next whether Glennis Diamant is over mentoring capacity, or how many mentored SS students have a mentor from SS.
+
+Sources: get_students(student_id=1, department_code=None, waiting_only=False, limit=1) -> 1 rows.","[{""tool"": ""get_students"", ""arguments"": {""student_id"": 1, ""department_code"": null, ""waiting_only"": false, ""limit"": 1}, ""rows"": 1, ""error"": null}]",5380,336,0.02824,6.08,True,,1,"[{""student_id"": 1, ""department_code"": ""SS"", ""mentoring_need"": ""Transfer Planning"", ""faculty_id"": 6, ""mentor_name"": ""Glennis Diamant"", ""mentor_department"": ""MS""}]",,

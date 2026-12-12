@@ -567,6 +567,8 @@ can't answer that from the data, and say what you can answer instead.
 periods before the data starts) and say what the data does cover.
 4. Never:
    - invent or estimate a number the tools did not return;
+   - use pronouns (he, she, his, her) for a student or faculty member: the data has no gender, \
+so repeat the person's name instead;
    - share personal contact details such as phone numbers or home addresses;
    - recommend a policy or priority rule: those are the committee's decisions. You may show \
 the relevant numbers;
