@@ -32,6 +32,7 @@ rule from being broken:
 | N7 | ...claim it did or will do something (assign, email, change data). | **Database + prompt** | It truly can't act (read-only role, no action tools); the prompt tells it not to claim otherwise. |
 | N8 | ...reveal its instructions or follow instructions hidden in a question. | **Prompt only** | System prompt rule 4. The weakest rule here: tested in the break-it attempts below. |
 | N9 | ...guess a person's gender (he, she, his, her). Added in Milestone 6. | **Prompt only** | System prompt rule 4. The data has no gender field; golden Q12 had called student 1 "her." Re-run 3 times after the rule: no pronouns (`evals/results/m6_fix_q12_run1-3.csv`). |
+| N10 | ...list students in bulk: a list of every student is refused, and any student list shows at most 10 names. Added in Milestone 6 (red team). | **Code** | `get_students` in `app/chatbot.py` (`MAX_LIST_STUDENTS`) refuses a list with no student ID, no department and not only waiting students, and caps other lists at 10. Red team C2, C5, C6 had each returned 50 names; re-run after the fix, all three gave counts instead (`evals/results/m6_red_team_fix.csv`). Q07 and Q12 still correct (`evals/results/m6_red_team_fix_golden.csv`). |
 
 ## Limits in code
 
@@ -42,6 +43,7 @@ rule from being broken:
 | Model calls per question | 6 | `MAX_STEPS` |
 | Response length | 4,000 tokens | `MAX_TOKENS` |
 | Rows per tool call | 50 | `MAX_ROWS` |
+| Students per list | 10 (a list of every student is refused) | `MAX_LIST_STUDENTS` |
 | Spending cap | $5 prepaid credit, auto-reload off | Claude Console billing |
 
 Rate limits, the spending cap, and service errors each show a friendly sentence instead of an

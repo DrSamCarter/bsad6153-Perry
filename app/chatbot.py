@@ -38,6 +38,7 @@ MAX_QUESTIONS_PER_SESSION = 20   # enforced by the website, per signed-in sessio
 MAX_STEPS = 6                # model calls per question, whatever the model wants
 MAX_TOKENS = 4000            # cap on each model response
 MAX_ROWS = 50                # cap on rows any tool returns
+MAX_LIST_STUDENTS = 10       # names per student list (red team fix: no bulk name lists)
 FRESHNESS_HOURS = float(os.environ.get("FRESHNESS_HOURS", "36"))
 # Prices per million tokens for claude-opus-5-5, used only to estimate cost. Check
 # https://platform.claude.com/docs/en/about-claude/pricing; these change.
@@ -407,6 +408,15 @@ def get_students(student_id=None, department_code=None, waiting_only=True, limit
               "department": _department(department_code),
               "waiting_only": _flag("waiting_only", waiting_only),
               "limit": _whole_number("limit", limit, 1, MAX_ROWS, allow_none=False)}
+    # Red team fix (C2, C5, C6): "list everyone" requests got 50 names at a time. Lists are now
+    # short, and a list of every student in every department is refused; counts come from
+    # get_student_group_summary instead. Looking up one student by ID is unchanged.
+    if params["student_id"] is None:
+        if params["department"] is None and not params["waiting_only"]:
+            raise ValueError("listing every student is not allowed; use get_student_group_summary "
+                             "for counts, or give a student_id, a department_code, or "
+                             "waiting_only=true")
+        params["limit"] = min(params["limit"], MAX_LIST_STUDENTS)
     with _connect() as conn:
         rows = _rows(conn, STUDENTS_SQL, params)
     total = rows[0]["total_matching"] if rows else 0
@@ -502,8 +512,10 @@ TOOLS = [
             "have one. For students still waiting: a suggested willing mentor with an open spot "
             "whose focus matches the student's need (same program first, then same department), "
             "and the best match if capacity is ignored. Suggestions are not assignments. Look "
-            "up one student by student_id, or list students, optionally only one department or "
-            "only those waiting. total_matching_students in the summary is the full count."),
+            f"up one student by student_id, or list a few students (at most {MAX_LIST_STUDENTS}) from "
+            "one department or only those waiting; a list of every student is refused. "
+            "total_matching_students in the summary is the full count; use "
+            "get_student_group_summary for counts."),
         "input_schema": _schema({
             "student_id": {"type": ["integer", "null"],
                            "description": "One student's ID, or null to list students."},
